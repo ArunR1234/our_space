@@ -69,7 +69,7 @@ class ApiService {
     _customHost = prefs.getString('custom_host');
 
     // Auto-detect whether emulator (10.0.2.2) or machine LAN IP is reachable
-    if (!kIsWeb && Platform.isAndroid && (_customHost == null || _customHost!.isEmpty)) {
+    if (!ServerConfig.useProduction && !kIsWeb && Platform.isAndroid && (_customHost == null || _customHost!.isEmpty)) {
       await _autoDetectAndroidHost();
     }
   }
