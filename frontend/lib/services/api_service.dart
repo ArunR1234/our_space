@@ -69,14 +69,14 @@ class ApiService {
     _customHost = prefs.getString('custom_host');
 
     // Auto-detect whether emulator (10.0.2.2) or machine LAN IP is reachable
-    if (Platform.isAndroid && (_customHost == null || _customHost!.isEmpty)) {
+    if (!kIsWeb && Platform.isAndroid && (_customHost == null || _customHost!.isEmpty)) {
       await _autoDetectAndroidHost();
     }
   }
 
   Future<void> _autoDetectAndroidHost() async {
-    // Candidates: 1. Emulator loopback, 2. Machine's current LAN IP, 3. Machine's previous LAN IP
-    final candidates = [ServerConfig.localHostFallback, '10.0.2.2', '10.164.158.59', '10.19.193.59'];
+    // Candidates: 1. Machine's current LAN IP, 2. Emulator loopback, 3. USB adb reverse loopback
+    final candidates = [ServerConfig.localHostFallback, '10.0.2.2', '127.0.0.1'];
     for (final ip in candidates) {
       try {
         final socket = await Socket.connect(ip, 8000, timeout: const Duration(milliseconds: 300));
