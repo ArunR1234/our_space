@@ -655,7 +655,6 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const ChatScreen(),
-    const CallPlaceholderScreen(),
     const ProfileScreen(),
     const SettingsScreen(),
   ];
@@ -748,9 +747,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
                   children: [
                     _buildNavItem(0, Icons.home_rounded),
                     _buildNavItem(1, Icons.chat_bubble_rounded),
-                    _buildNavItem(2, Icons.phone_rounded),
-                    _buildNavItem(3, Icons.person_rounded),
-                    _buildNavItem(4, Icons.settings_rounded),
+                    _buildNavItem(2, Icons.person_rounded),
+                    _buildNavItem(3, Icons.settings_rounded),
                   ],
                 ),
               ),
@@ -777,46 +775,6 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           icon,
           color: isSelected ? Theme.of(context).colorScheme.primary : Color(0xFF8E717D),
           size: 24,
-        ),
-      ),
-    );
-  }
-}
-
-// Minimal placeholder screen for Calling Tab
-class CallPlaceholderScreen extends StatelessWidget {
-  const CallPlaceholderScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text('Voice Calls', style: TextStyle(fontFamily: 'Georgia', color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold)),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.phone_rounded, size: 64, color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5)),
-              SizedBox(height: 16),
-              Text(
-                'Coming Soon',
-                style: TextStyle(fontFamily: 'Georgia', fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF2C1820)),
-              ),
-              SizedBox(height: 8),
-              Text(
-                'Direct voice calls to keep you connected with your love at all times.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Color(0xFF8E717D), fontSize: 14),
-              ),
-            ],
-          ),
         ),
       ),
     );
